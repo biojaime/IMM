@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POPQUIZ · Evaluación de Equipos 2ºA &amp; 2ºB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #11182c;
+      --card: rgba(19, 27, 48, 0.88);
+      --card-solid: #131b30;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --primary: #6366f1;
+      --primary-2: #8b5cf6;
+      --primary-glow: rgba(99, 102, 241, 0.28);
+      --accent: #06b6d4;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(6, 182, 212, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(139, 92, 246, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      box-shadow: 0 10px 25px var(--primary-glow);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .status-dot.warn {
+      background: var(--warning);
+      box-shadow: 0 0 10px var(--warning);
+    }
+
+    /* Alert Banner */
+    .banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .banner.warn {
+      background: var(--warning-bg);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    .banner.info {
+      background: rgba(6, 182, 212, 0.1);
+      border-color: rgba(6, 182, 212, 0.3);
+      color: #a5f3fc;
+    }
+
+    .banner.error {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.38);
+      color: #fecaca;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    /* Form controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      background: #0d1426;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, textarea:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    select:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* Identity summary */
+    .identity-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      animation: fadeUp 0.25s ease;
+    }
+
+    .identity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .identity-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .identity-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-ceo {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .badge-arte {
+      background: rgba(236, 72, 153, 0.16);
+      border-color: rgba(236, 72, 153, 0.4);
+      color: #f9a8d4;
+    }
+
+    .badge-coding {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: rgba(6, 182, 212, 0.4);
+      color: #67e8f9;
+    }
+
+    .badge-gui {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(139, 92, 246, 0.42);
+      color: #c4b5fd;
+    }
+
+    .badge-integrante {
+      background: rgba(148, 163, 184, 0.15);
+      border-color: rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+    }
+
+    .badge-self {
+      background: var(--success-bg);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    /* Evaluation route preview */
+    .route-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .route-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(11, 16, 32, 0.6);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+
+    .route-item strong {
+      font-weight: 600;
+    }
+
+    /* Stepper / Progress */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    .step-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .step-pill.done {
+      background: var(--success-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    /* Scale legend */
+    .scale-legend {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 22px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .scale-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .scale-chip {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scale-chip b {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.2);
+      color: #c7d2fe;
+      flex-shrink: 0;
+    }
+
+    /* Rubric section */
+    .rubric-block {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rubric-block:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .rubric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .rubric-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .rubric-score-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+    }
+
+    /* Questions */
+    .question-card {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 16, 32, 0.55);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .question-card.answered {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .question-card.missing {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.08);
+      animation: shake 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .question-text strong {
+      color: #c7d2fe;
+    }
+
+    .rating-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .rating-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-soft);
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .rating-btn span {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .rating-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .rating-btn.selected {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 20px var(--primary-glow);
+    }
+
+    .rating-btn.selected span {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 10px 25px var(--primary-glow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Voucher / Baucher */
+    .voucher {
+      background: linear-gradient(160deg, #131d36 0%, #0d1426 100%);
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .voucher::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+
+    .voucher-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .voucher-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .voucher-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+
+    .voucher-message {
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .classroom-callout {
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.13);
+      border: 1px dashed rgba(6, 182, 212, 0.55);
+      color: #cffafe;
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .voucher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .voucher-kv small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .voucher-kv strong {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .voucher-summary-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .voucher-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .voucher {
+        background: #fff;
+        color: #000;
+        border: 2px solid #10b981;
+        box-shadow: none;
+      }
+      .voucher-message, .voucher-kv strong {
+        color: #000;
+      }
+      .classroom-callout {
+        color: #0f172a;
+        background: #ecfeff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-logo">PQ</div>
+        <div>
+          <div class="brand-title">POPQUIZ · Coevaluación y Autoevaluación</div>
+          <div class="brand-sub">Compañías de Videojuegos · Grupos 2ºA y 2ºB</div>
+        </div>
+      </div>
+      <div class="status-pill" id="connectionPill" title="Estado de conexión con Google Sheets">
+        <span class="status-dot" id="connectionDot"></span>
+        <span id="connectionText">Verificando conexión...</span>
+      </div>
+    </header>
+
+    <div id="configBanner" class="banner warn hidden no-print">
+      <div>⚠️</div>
+      <div>
+        <strong>Falta conectar Google Apps Script:</strong> Para guardar las calificaciones en tu Google Sheet, implementa el código de <code>apps_script_google_sheets.txt</code> como Aplicación Web y pega la URL en la constante <code>APPS_SCRIPT_URL</code> dentro de <code>POPQUIZ.html</code>.
+      </div>
+    </div>
+
+    <div id="errorBanner" class="banner error hidden no-print">
+      <div>❌</div>
+      <div id="errorBannerText"></div>
+    </div>
+
+    <!-- STEP 1: IDENTIFICACIÓN -->
+    <section id="stepIdentity" class="card">
+      <h1 class="card-title">1. Identifícate en tu compañía</h1>
+      <p class="card-desc">
+        Selecciona primero el nombre de tu compañía y después elige tu nombre completo para cargar tus evaluaciones correspondientes.
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="companySelect">Compañía de videojuegos</label>
+          <select id="companySelect">
+            <option value="">-- Selecciona tu compañía --</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="studentSelect">¿Quién eres tú?</label>
+          <select id="studentSelect" disabled>
+            <option value="">-- Primero selecciona una compañía --</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="identityPreview" class="identity-box hidden">
+        <div class="identity-header">
+          <div>
+            <div class="identity-name" id="idName"></div>
+            <div class="identity-meta" id="idMeta"></div>
+          </div>
+          <div class="badges" id="idBadges"></div>
+        </div>
+
+        <div style="font-size: 0.88rem; color: var(--text-soft); margin-bottom: 8px;">
+          <strong>Ruta obligatoria de evaluación:</strong> Debes evaluar a todos tus compañeros de equipo y finalizar con tu autoevaluación.
+        </div>
+        <div class="route-list" id="routePreview"></div>
+
+        <div id="alreadySubmittedWarn" class="banner warn hidden" style="margin-top: 14px; margin-bottom: 0;">
+          <div>ℹ️</div>
+          <div>
+            Este navegador ya registró un envío previo para este alumno (<span id="prevFolio"></span>). Si fue una prueba o estás en un equipo compartido, puedes continuar si es necesario.
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <span style="font-size: 0.84rem; color: var(--text-muted);" id="identityHint">
+          Todos los reactivos son obligatorios (escala 1 a 5).
+        </span>
+        <button id="startBtn" class="btn btn-primary" disabled>
+          Comenzar evaluaciones →
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2+: EVALUACIONES -->
+    <section id="stepEvaluation" class="hidden">
+      <div class="card" style="padding: 20px 24px;">
+        <div class="progress-wrap" style="margin-bottom: 0;">
+          <div class="progress-top">
+            <strong id="progressLabel">Paso 1 de 5</strong>
+            <span id="progressPercent">0% completado</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+          </div>
+          <div class="step-pills" id="stepPills"></div>
+        </div>
+      </div>
+
+      <div class="card" id="evalCard">
+        <div class="identity-header" style="margin-bottom: 14px;">
+          <div>
+            <div style="font-size: 0.8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;" id="evalStepType"></div>
+            <h2 class="card-title" id="evalTargetName" style="margin-bottom: 2px;"></h2>
+            <div class="card-desc" id="evalTargetSubtitle" style="margin-bottom: 0;"></div>
+          </div>
+          <div class="badges" id="evalTargetBadges"></div>
+        </div>
+
+        <div class="scale-legend">
+          <div class="scale-chip"><b>1</b> Muy deficiente</div>
+          <div class="scale-chip"><b>2</b> Deficiente</div>
+          <div class="scale-chip"><b>3</b> Neutral / Regular</div>
+          <div class="scale-chip"><b>4</b> Bueno</div>
+          <div class="scale-chip"><b>5</b> Excelente</div>
+        </div>
+
+        <div id="rubricsContainer"></div>
+
+        <div class="actions">
+          <button id="prevBtn" class="btn btn-secondary">← Anterior</button>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button id="nextBtn" class="btn btn-primary">Siguiente →</button>
+            <button id="submitBtn" class="btn btn-success hidden">
+              Enviar todas las evaluaciones ✓
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP FINAL: BAUCHER -->
+    <section id="stepVoucher" class="hidden">
+      <div class="voucher">
+        <div class="voucher-head">
+          <div class="voucher-icon">✅</div>
+          <div>
+            <div class="voucher-tag">Comprobante Oficial · POPQUIZ</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="voucherSubheader"></div>
+          </div>
+        </div>
+
+        <div class="voucher-message" id="voucherGreeting"></div>
+
+        <div class="classroom-callout">
+          <span>📸</span>
+          <span>Toma una captura de pantalla completa de este baucher y súbela a tu asignación en Google Classroom.</span>
+        </div>
+
+        <div class="voucher-grid">
+          <div class="voucher-kv">
+            <small>Folio de comprobante</small>
+            <strong id="vFolio" style="font-family: 'JetBrains Mono', monospace;"></strong>
+          </div>
+          <div class="voucher-kv">
+            <small>Fecha y hora de envío</small>
+            <strong id="vDate"></strong>
+          </div>
+          <div class="voucher-kv">
+            <small>Alumno</small>
+            <strong id="vStudent"></strong>
+          </div>
+          <div class="voucher-kv">
+            <small>Matrícula</small>
+            <strong id="vMatricula" style="font-family: 'JetBrains Mono', monospace;"></strong>
+          </div>
+          <div class="voucher-kv">
+            <small>Compañía y Grupo</small>
+            <strong id="vCompany"></strong>
+          </div>
+          <div class="voucher-kv">
+            <small>Departamento / Rol</small>
+            <strong id="vRole"></strong>
+          </div>
+        </div>
+
+        <div style="font-size: 0.86rem; font-weight: 700; color: var(--text-soft); margin-bottom: 10px;">
+          Evaluaciones enviadas a la base de datos:
+        </div>
+        <div class="voucher-summary-list" id="voucherSummaryList"></div>
+
+        <div id="voucherSheetStatus" class="banner info" style="margin-bottom: 0;"></div>
+
+        <div class="actions no-print">
+          <button onclick="window.print()" class="btn btn-secondary">🖨️ Imprimir / Guardar PDF</button>
+          <button id="resetBtn" class="btn btn-primary">Evaluar con otro alumno</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE CONEXIÓN A GOOGLE APPS SCRIPT
+    // =========================================================================
+    // 1. Pega aquí la URL /exec que obtuviste al implementar apps_script_google_sheets.txt
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyehzDJd0xVvQh5H6c2d98GszKHUj2R_3FnZSvFUrdJEL7XlA6FFI6y2LyHVPasHjIY/exec';
+
+    // Escala enviada a Google Sheets:
+    // '100' -> Calificación sobre 100 (ej. 75/75 = 100)
+    // '75'  -> Puntaje bruto directo de la rúbrica (ej. 75/75 = 75)
+    // '10'  -> Calificación sobre 10 (ej. 75/75 = 10)
+    const SCORE_SCALE = '100';
+
+    // =========================================================================
+    // BASE DE DATOS DE COMPAÑÍAS Y ALUMNOS (companias-videojuego-2A-2B.csv)
+    // =========================================================================
+    const STUDENTS = [
+      // 2ºA - Ink&Pixel (se omite fila duplicada sin matrícula para evitar doble evaluación al mismo compañero)
+      { grupo: '2ºA', compania: 'Ink&Pixel', nombre: 'ABRAHAM SANCHEZ MENDOZA', departamento: 'CEO', rol: 'CEO', matricula: '20057857' },
+      { grupo: '2ºA', compania: 'Ink&Pixel', nombre: 'CHRISTOPHER ICHIRO ROSS KOMUKAI', departamento: 'GUI', rol: 'Integrante', matricula: '20072849' },
+      { grupo: '2ºA', compania: 'Ink&Pixel', nombre: 'JOCELYN ANAYELI DIEGO HERNANDEZ', departamento: 'Arte', rol: 'Integrante', matricula: '20064564' },
+      { grupo: '2ºA', compania: 'Ink&Pixel', nombre: 'OMAR ALEXANDER PORTILLO ARAUJO', departamento: 'Arte', rol: 'Integrante', matricula: '20028957' },
+      { grupo: '2ºA', compania: 'Ink&Pixel', nombre: 'SYLVANA MASSYEL SANCHEZ TELLEZ', departamento: 'Coding', rol: 'Integrante', matricula: '20030086' },
+
+      // 2ºA - Lukotronics Studios
+      { grupo: '2ºA', compania: 'Lukotronics Studios', nombre: 'LUKA OLIVERA CASILLAS', departamento: 'CEO', rol: 'CEO', matricula: '20060844' },
+      { grupo: '2ºA', compania: 'Lukotronics Studios', nombre: 'KEREN HAPUC SERRANO SALAZAR', departamento: 'Arte', rol: 'Integrante', matricula: '20037842' },
+      { grupo: '2ºA', compania: 'Lukotronics Studios', nombre: 'LUIS ARTURO MUÑOZ LOPEZ', departamento: 'Coding', rol: 'Integrante', matricula: '20017869' },
+      { grupo: '2ºA', compania: 'Lukotronics Studios', nombre: 'PABLO GAMALIEL CHE ARANDA', departamento: 'Coding', rol: 'Integrante', matricula: '20074381' },
+      { grupo: '2ºA', compania: 'Lukotronics Studios', nombre: 'XIMENA JIMENEZ PALETA', departamento: 'GUI', rol: 'Integrante', matricula: '20048500' },
+
+      // 2ºA - Tidebound Studios (Renata tiene Departamento: Arte y Rol: CEO)
+      { grupo: '2ºA', compania: 'Tidebound Studios', nombre: 'RENATA FRAGOSO BARRALES', departamento: 'Arte', rol: 'CEO', matricula: '20157384' },
+      { grupo: '2ºA', compania: 'Tidebound Studios', nombre: 'ANDRES MANUEL SANCHEZ FLORES', departamento: 'Coding', rol: 'Integrante', matricula: '20072989' },
+      { grupo: '2ºA', compania: 'Tidebound Studios', nombre: 'DIEGO DANIEL TORRES QUESNEL', departamento: 'GUI', rol: 'Integrante', matricula: '20044327' },
+      { grupo: '2ºA', compania: 'Tidebound Studios', nombre: 'KRISTEL PEREZ PLATERO', departamento: 'GUI', rol: 'Integrante', matricula: '20139044' },
+      { grupo: '2ºA', compania: 'Tidebound Studios', nombre: 'VALENTINA SOLANO FLORES', departamento: 'Coding', rol: 'Integrante', matricula: '20031902' },
+
+      // 2ºA - Midnight Owl Games
+      { grupo: '2ºA', compania: 'Midnight Owl Games', nombre: 'ARANZA VELAZQUEZ CASTILLO', departamento: 'CEO', rol: 'CEO', matricula: '20037552' },
+      { grupo: '2ºA', compania: 'Midnight Owl Games', nombre: 'ATIA MELISSA REVILLA COCONI', departamento: 'Arte', rol: 'Integrante', matricula: '20030284' },
+      { grupo: '2ºA', compania: 'Midnight Owl Games', nombre: 'CAMILA DIAZ CRIVELLI', departamento: 'Coding', rol: 'Integrante', matricula: '20109211' },
+      { grupo: '2ºA', compania: 'Midnight Owl Games', nombre: 'IKER EDUARDO MERINO SOLIS', departamento: 'Arte', rol: 'Integrante', matricula: '20034195' },
+      { grupo: '2ºA', compania: 'Midnight Owl Games', nombre: 'MATEO ISAI FUENTES ZAVALETA', departamento: 'GUI', rol: 'Integrante', matricula: '20030649' },
+      { grupo: '2ºA', compania: 'Midnight Owl Games', nombre: 'SEBASTIAN LARIOS MUÑOZ', departamento: 'GUI', rol: 'Integrante', matricula: '20184032' },
+
+      // 2ºB - AURA ARCADE
+      { grupo: '2ºB', compania: 'AURA ARCADE', nombre: 'OSWALDO MATHYAS VELAZQUEZ DE GANTE', departamento: 'CEO', rol: 'CEO', matricula: '20046454' },
+      { grupo: '2ºB', compania: 'AURA ARCADE', nombre: 'DARIO TENDERO HERNANDEZ', departamento: 'GUI', rol: 'Integrante', matricula: '20072690' },
+      { grupo: '2ºB', compania: 'AURA ARCADE', nombre: 'REGINA PEREZ JUAREZ', departamento: 'Arte', rol: 'Integrante', matricula: '20168142' },
+      { grupo: '2ºB', compania: 'AURA ARCADE', nombre: 'SAUL ORTEGA ESCOBEDO', departamento: 'Coding', rol: 'Integrante', matricula: '20033098' },
+      { grupo: '2ºB', compania: 'AURA ARCADE', nombre: 'SOPHIA VALENTINA MORALES MARTINEZ', departamento: 'Arte', rol: 'Integrante', matricula: '20132197' },
+
+      // 2ºB - VAVAM Nexus
+      { grupo: '2ºB', compania: 'VAVAM Nexus', nombre: 'AMELIA MATHILDE GONZALEZ SANTOS', departamento: 'CEO', rol: 'CEO', matricula: '20028858' },
+      { grupo: '2ºB', compania: 'VAVAM Nexus', nombre: 'ALONDRA AQUINO BALTAZAR', departamento: 'Coding', rol: 'Integrante', matricula: '20037669' },
+      { grupo: '2ºB', compania: 'VAVAM Nexus', nombre: 'MATEO TORRES LEZAMA', departamento: 'Arte', rol: 'Integrante', matricula: '20072542' },
+      { grupo: '2ºB', compania: 'VAVAM Nexus', nombre: 'VALENTINA SAUCEDO NIEVES', departamento: 'GUI', rol: 'Integrante', matricula: '20155768' },
+      { grupo: '2ºB', compania: 'VAVAM Nexus', nombre: 'VICTORIA RUIZ BLANCO', departamento: 'Arte', rol: 'Integrante', matricula: '20030581' },
+
+      // 2ºB - DIGITAL ENTERTEINMENT
+      { grupo: '2ºB', compania: 'DIGITAL ENTERTEINMENT', nombre: 'JESSICA MERINO SOLIS', departamento: 'CEO', rol: 'CEO', matricula: '20034203' },
+      { grupo: '2ºB', compania: 'DIGITAL ENTERTEINMENT', nombre: 'AMERICA VENECIA MIGUEL RAMIREZ MYA', departamento: 'Arte', rol: 'Integrante', matricula: '20031415' },
+      { grupo: '2ºB', compania: 'DIGITAL ENTERTEINMENT', nombre: 'MARIA VANESSA COURRECH TORIZ', departamento: 'Coding', rol: 'Integrante', matricula: '20131645' },
+      { grupo: '2ºB', compania: 'DIGITAL ENTERTEINMENT', nombre: 'MARIAM FLORES GONZALEZ', departamento: 'GUI', rol: 'Integrante', matricula: '20030557' },
+
+      // 2ºB - ALAI´s Studios (Luis Raciel tiene Departamento: Coding y Rol: CEO)
+      { grupo: '2ºB', compania: 'ALAI´s Studios', nombre: 'LUIS RACIEL DUECKER HERNANDEZ', departamento: 'Coding', rol: 'CEO', matricula: '20028189' },
+      { grupo: '2ºB', compania: 'ALAI´s Studios', nombre: 'AMELIE CAMPUZANO SANCHEZ', departamento: 'Arte', rol: 'Integrante', matricula: '20073714' },
+      { grupo: '2ºB', compania: 'ALAI´s Studios', nombre: 'ANDRE SEBASTIAN CRUZ VAZQUEZ', departamento: 'Arte', rol: 'Integrante', matricula: '20031498' },
+      { grupo: '2ºB', compania: 'ALAI´s Studios', nombre: 'IRVING OLVERA OLIVER', departamento: 'GUI', rol: 'Integrante', matricula: '20026720' }
+    ];
+
+    // =========================================================================
+    // RÚBRICAS DE EVALUACIÓN (extraídas exactamente de los archivos .txt)
+    // =========================================================================
+    const RUBRICS = {
+      CEO: {
+        key: 'CEO',
+        title: 'Evaluación de Desempeño del CEO (Líder de Equipo)',
+        commentLabel: 'Comentarios adicionales o áreas de mejora sugeridas:',
+        questions: [
+          ['Asistencia y puntualidad', '¿Se ha presentado de manera puntual a todas las sesiones y reuniones programadas del equipo?'],
+          ['Organización de tareas', '¿Organiza y delega de manera correcta y equitativa las actividades entre los integrantes del equipo?'],
+          ['Respeto y trato', '¿Se dirige con respeto, empatía y profesionalismo hacia todos los integrantes sin excepción?'],
+          ['Comunicación efectiva', '¿Comunica de forma clara, oportuna y precisa los objetivos, avances y cambios del proyecto?'],
+          ['Escucha activa', '¿Escucha, valora y toma en cuenta las ideas, opiniones y preocupaciones de todos los miembros del equipo?'],
+          ['Toma de decisiones', '¿Toma decisiones acertadas, oportunas y fundamentadas en beneficio del proyecto y del equipo?'],
+          ['Resolución de conflictos', '¿Maneja y resuelve de manera justa, calmada y constructiva los desacuerdos o conflictos internos?'],
+          ['Seguimiento y control', '¿Realiza un seguimiento adecuado del progreso de las tareas sin caer en el control excesivo ni en el descuido?'],
+          ['Motivación e inspiración', '¿Motiva al equipo y fomenta un ambiente de trabajo positivo, colaborativo y enfocado en resultados?'],
+          ['Compromiso y ejemplo', '¿Demuestra un alto nivel de compromiso con el proyecto, predicando con el ejemplo en su propio trabajo?'],
+          ['Gestión del tiempo', '¿Planifica adecuadamente los tiempos de entrega y aprovecha de manera eficiente la duración de las reuniones?'],
+          ['Apoyo y respaldo', '¿Brinda apoyo, orientación y recursos necesarios cuando algún integrante tiene dificultades con sus actividades?'],
+          ['Adaptabilidad', '¿Mantiene la calma y sabe reorganizar al equipo cuando surgen imprevistos o cambios de última hora?'],
+          ['Visión estratégica', '¿Mantiene al equipo enfocado en la meta principal, asegurando que cada tarea aporte valor al objetivo final?'],
+          ['Evaluación general de liderazgo', 'En términos generales, ¿cómo calificarías su desempeño global como líder/jefe del equipo?']
+        ]
+      },
+      Arte: {
+        key: 'Arte',
+        title: 'Evaluación de Desempeño · Departamento de Arte y Diseño de Personajes',
+        commentLabel: 'Comentarios adicionales o áreas de mejora sugeridas:',
+        questions: [
+          ['Asistencia y puntualidad', '¿Se presenta de manera puntual a las sesiones de trabajo y reuniones del equipo?'],
+          ['Cumplimiento de entregas', '¿Entrega los bocetos, diseños y recursos gráficos (assets) en las fechas y horarios acordados?'],
+          ['Autenticidad y esfuerzo propio', '¿Demuestra esfuerzo artístico genuino y habilidades propias en sus creaciones, evitando depender exclusivamente de la Inteligencia Artificial?'],
+          ['Originalidad y creatividad', '¿Sus diseños de personajes aportan ideas frescas, identidad propia y propuestas visuales atractivas para el videojuego?'],
+          ['Coherencia visual', '¿Mantiene un estilo artístico consistente que se adapta a la estética general y ambientación del videojuego?'],
+          ['Calidad técnica y detalle', '¿Sus ilustraciones, sprites o modelos cuentan con buena limpieza, anatomía, paleta de colores y nivel de detalle adecuado?'],
+          ['Optimización para el desarrollo', '¿Entrega los archivos en los formatos, resoluciones y capas correctas para facilitar su integración por parte del equipo de programación?'],
+          ['Receptividad a la crítica (Feedback)', '¿Acepta con buena actitud las observaciones o correcciones sobre sus diseños y realiza los ajustes necesarios?'],
+          ['Respeto y compañerismo', '¿Se dirige con respeto, amabilidad y empatía hacia todos los integrantes del equipo durante las sesiones?'],
+          ['Comunicación de avances', '¿Muestra constantemente el progreso de su trabajo (bocetos iniciales, pruebas de color) en lugar de esperar hasta el último momento?'],
+          ['Colaboración interdepartamental', '¿Trabaja en buena sintonía con otras áreas (como narrativa, diseño de niveles o programación) para alinear los personajes con la historia y mecánicas?'],
+          ['Iniciativa y proactividad', '¿Propone soluciones visuales, expresiones, animaciones o conceptos extra sin necesidad de que se le pidan constantemente?'],
+          ['Resolución de problemas visuales', '¿Sabe adaptar o rediseñar elementos cuando algún concepto no funciona bien dentro de la jugabilidad?'],
+          ['Compromiso con el proyecto', '¿Muestra interés, dedicación y entusiasmo real por el desarrollo visual del videojuego?'],
+          ['Evaluación general de desempeño', 'En términos generales, ¿cómo calificarías su desempeño global tanto como diseñador de personajes como compañero de equipo?']
+        ]
+      },
+      Coding: {
+        key: 'Coding',
+        title: 'Evaluación de Desempeño · Departamento de Programación (Coding)',
+        commentLabel: 'Comentarios adicionales o áreas de mejora sugeridas:',
+        questions: [
+          ['Asistencia y puntualidad', '¿Se presenta de manera puntual a las sesiones de trabajo, reuniones y revisiones técnicas del equipo?'],
+          ['Cumplimiento de entregas', '¿Cumple con los tiempos establecidos para entregar mecánicas funcionales, prototipos y versiones jugables (builds)?'],
+          ['Dominio lógico y esfuerzo propio', '¿Demuestra comprensión real del código que escribe y esfuerzo propio al resolver problemas, evitando copiar y pegar código o depender ciegamente de la Inteligencia Artificial sin entenderlo?'],
+          ['Integración de recursos (Armado del rompecabezas)', '¿Integra de manera fluida y funcional los elementos de los demás departamentos (arte, animaciones, UI/UX, audio) dentro del motor del juego?'],
+          ['Calidad, orden y limpieza del código', '¿Escribe código estructurado, legible y comentado, facilitando que otros programadores puedan entenderlo y modificarlo sin romper el proyecto?'],
+          ['Manejo de control de versiones', '¿Utiliza correctamente herramientas colaborativas (como Git/GitHub) realizando commits claros y evitando conflictos o pérdida de avances del equipo?'],
+          ['Resolución de errores (Debugging) y estabilidad', '¿Identifica, corrige bugs de manera eficiente y procura que el juego corra de forma estable y bien optimizada?'],
+          ['Receptividad a la crítica y pruebas', '¿Acepta con buena actitud los reportes de errores (bugs) o sugerencias de jugabilidad del equipo y trabaja en solucionarlos?'],
+          ['Respeto y compañerismo', '¿Se dirige con respeto, paciencia y empatía hacia todos los integrantes, explicando temas técnicos sin arrogancia hacia quienes no programan?'],
+          ['Comunicación de avances y bloqueos', '¿Informa oportunamente sobre su progreso y avisa con tiempo cuando encuentra un obstáculo técnico que pueda retrasar el proyecto?'],
+          ['Colaboración interdepartamental', '¿Mantiene comunicación constante con Arte y UI/UX para especificarles cómo deben exportar sus archivos y asegurar que todo encaje perfectamente?'],
+          ['Fidelidad a las mecánicas diseñadas', '¿Logra traducir correctamente las ideas y reglas del videojuego en mecánicas divertidas, responsivas y fieles a la visión del equipo?'],
+          ['Iniciativa y soluciones técnicas', '¿Propone alternativas técnicas viables y creativas cuando alguna mecánica resulta demasiado compleja o pesada para el proyecto?'],
+          ['Compromiso con el proyecto', '¿Demuestra dedicación, perseverancia y entusiasmo real por hacer que el videojuego funcione de la mejor manera posible?'],
+          ['Evaluación general de desempeño', 'En términos generales, ¿cómo calificarías su desempeño global tanto como programador e integrador como compañero de equipo?']
+        ]
+      },
+      GUI: {
+        key: 'GUI',
+        title: 'Evaluación de Desempeño · Departamento de UI/UX Design (GUI)',
+        commentLabel: 'Comentarios adicionales o áreas de mejora sugeridas:',
+        questions: [
+          ['Asistencia y puntualidad', '¿Se presenta de manera puntual a las sesiones de trabajo y reuniones del equipo?'],
+          ['Cumplimiento de entregas', '¿Entrega los wireframes, prototipos, menús e íconos en las fechas y horarios acordados?'],
+          ['Autenticidad y esfuerzo propio', '¿Demuestra esfuerzo creativo y diseño propio en sus interfaces, evitando depender exclusivamente de plantillas genéricas o Inteligencia Artificial?'],
+          ['Intuitividad y usabilidad (UX)', '¿Sus menús, HUD y controles en pantalla son fáciles de entender, claros e intuitivos para el jugador?'],
+          ['Atractivo y coherencia visual (UI)', '¿El diseño gráfico de la interfaz (botones, barras de vida, tipografía) es estético y encaja con la identidad visual del videojuego?'],
+          ['Legibilidad y jerarquía visual', '¿La información importante en pantalla se lee con facilidad en distintas resoluciones y no estorba la visibilidad del juego?'],
+          ['Optimización y entrega técnica', '¿Entrega los elementos gráficos exportados correctamente (tamaños, recortes, estados de botones y capas ordenadas) para que programación los implemente sin problemas?'],
+          ['Pruebas y retroalimentación (Feedback)', '¿Realiza pruebas de navegación con el equipo, acepta con buena actitud las críticas y ajusta las interfaces cuando algo resulta confuso?'],
+          ['Respeto y compañerismo', '¿Se dirige con respeto, amabilidad y empatía hacia todos los integrantes del equipo durante las sesiones?'],
+          ['Comunicación de avances', '¿Comparte constantemente bocetos, flujos de pantalla o prototipos interactivos antes de dar por terminado un diseño?'],
+          ['Colaboración interdepartamental', '¿Trabaja en conjunto con Arte para unificar estilos y con Programación para asegurar que las animaciones y transiciones de menú sean viables?'],
+          ['Atención al detalle y retroalimentación visual', '¿Incluye detalles clave para la experiencia del jugador, como estados de selección (hover/click), íconos claros o indicadores de alerta?'],
+          ['Resolución de problemas de experiencia', '¿Propone mejoras efectivas cuando los jugadores o compañeros reportan dificultades para navegar por los menús o entender el HUD?'],
+          ['Compromiso con el proyecto', '¿Muestra interés, dedicación y entusiasmo real por lograr que la interfaz del videojuego sea pulida y profesional?'],
+          ['Evaluación general de desempeño', 'En términos generales, ¿cómo calificarías su desempeño global tanto como diseñador UI/UX como compañero de equipo?']
+        ]
+      },
+      Self: {
+        key: 'Self',
+        title: 'Autoevaluación General · Integrante del Equipo de Desarrollo',
+        commentLabel: 'Reflexión personal (¿Cuál considero que fue mi mayor aporte y qué debo mejorar para futuros proyectos?):',
+        questions: [
+          ['Asistencia y puntualidad', '¿He asistido de manera puntual y constante a todas las sesiones de trabajo y reuniones programadas por el equipo?'],
+          ['Cumplimiento de tiempos y entregas', '¿He entregado mis avances y tareas asignadas dentro de los plazos establecidos sin retrasar el trabajo de mis compañeros?'],
+          ['Dominio y cumplimiento de mi rol', '¿He desempeñado de manera competente y profesional las responsabilidades específicas del departamento al que pertenezco?'],
+          ['Esfuerzo propio y aprendizaje', '¿He puesto dedicación genuina y habilidades propias en mi trabajo, evitando depender excesivamente de la Inteligencia Artificial o soluciones fáciles sin comprenderlas?'],
+          ['Calidad de mis aportaciones', '¿Considero que los entregables que he generado tienen un buen nivel de detalle, limpieza y calidad técnica para el videojuego?'],
+          ['Comunicación constante', '¿He mantenido informado al equipo sobre mis avances y he avisado con anticipación cuando he tenido alguna duda, dificultad o bloqueo?'],
+          ['Respeto y empatía', '¿Me he dirigido con respeto, paciencia y amabilidad hacia todos los integrantes del equipo, valorando el esfuerzo de cada área?'],
+          ['Apertura a la retroalimentación', '¿He recibido con buena actitud las críticas constructivas, correcciones o sugerencias sobre mi trabajo sin tomarlo de forma personal?'],
+          ['Colaboración interdepartamental', '¿He facilitado el trabajo de los demás departamentos entregando mis archivos en orden y comunicándome para que todo encaje en el proyecto?'],
+          ['Proactividad e iniciativa', '¿He propuesto ideas, mejoras o soluciones por iniciativa propia en lugar de esperar únicamente a que me digan qué hacer?'],
+          ['Gestión del tiempo y organización', '¿He organizado adecuadamente mis tiempos personales y académicos/laborales para dedicarle las horas necesarias al proyecto?'],
+          ['Resolución de problemas', '¿He buscado soluciones activas cuando surgieron imprevistos o errores en mi área, en lugar de estancarme o rendirme?'],
+          ['Apoyo al equipo', '¿He estado dispuesto a ayudar a otros compañeros cuando lo necesitaron para sacar adelante el proyecto en conjunto?'],
+          ['Compromiso y pasión por el proyecto', '¿He demostrado verdadero interés, entusiasmo y sentido de pertenencia hacia el desarrollo del videojuego?'],
+          ['Autoevaluación global', 'En términos generales, ¿qué calificación me asignaría por mi desempeño total tanto en mi función específica como en mi rol de compañero de equipo?']
+        ]
+      }
+    };
+
+    const SCALE_LABELS = {
+      1: 'Muy deficiente',
+      2: 'Deficiente',
+      3: 'Regular',
+      4: 'Bueno',
+      5: 'Excelente'
+    };
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      selectedCompany: '',
+      currentUser: null,
+      steps: [],       // Lista ordenada de pasos: compañeros (CEO -> Arte -> Coding -> GUI) + Autoevaluación
+      currentStepIdx: 0,
+      answers: {},     // { [stepIdx]: { [rubricKey]: { scores: [1..5 x 15], comment: '' } } }
+      isSubmitting: false
+    };
+
+    // Referencias DOM
+    const el = {
+      connectionDot: document.getElementById('connectionDot'),
+      connectionText: document.getElementById('connectionText'),
+      configBanner: document.getElementById('configBanner'),
+      errorBanner: document.getElementById('errorBanner'),
+      errorBannerText: document.getElementById('errorBannerText'),
+      stepIdentity: document.getElementById('stepIdentity'),
+      stepEvaluation: document.getElementById('stepEvaluation'),
+      stepVoucher: document.getElementById('stepVoucher'),
+      companySelect: document.getElementById('companySelect'),
+      studentSelect: document.getElementById('studentSelect'),
+      identityPreview: document.getElementById('identityPreview'),
+      idName: document.getElementById('idName'),
+      idMeta: document.getElementById('idMeta'),
+      idBadges: document.getElementById('idBadges'),
+      routePreview: document.getElementById('routePreview'),
+      alreadySubmittedWarn: document.getElementById('alreadySubmittedWarn'),
+      prevFolio: document.getElementById('prevFolio'),
+      startBtn: document.getElementById('startBtn'),
+      progressLabel: document.getElementById('progressLabel'),
+      progressPercent: document.getElementById('progressPercent'),
+      progressFill: document.getElementById('progressFill'),
+      stepPills: document.getElementById('stepPills'),
+      evalStepType: document.getElementById('evalStepType'),
+      evalTargetName: document.getElementById('evalTargetName'),
+      evalTargetSubtitle: document.getElementById('evalTargetSubtitle'),
+      evalTargetBadges: document.getElementById('evalTargetBadges'),
+      rubricsContainer: document.getElementById('rubricsContainer'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      submitBtn: document.getElementById('submitBtn'),
+      voucherSubheader: document.getElementById('voucherSubheader'),
+      voucherGreeting: document.getElementById('voucherGreeting'),
+      vFolio: document.getElementById('vFolio'),
+      vDate: document.getElementById('vDate'),
+      vStudent: document.getElementById('vStudent'),
+      vMatricula: document.getElementById('vMatricula'),
+      vCompany: document.getElementById('vCompany'),
+      vRole: document.getElementById('vRole'),
+      voucherSummaryList: document.getElementById('voucherSummaryList'),
+      voucherSheetStatus: document.getElementById('voucherSheetStatus'),
+      resetBtn: document.getElementById('resetBtn')
+    };
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    function isAppsScriptConfigured() {
+      return APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http');
+    }
+
+    function showError(msg) {
+      el.errorBannerText.textContent = msg;
+      el.errorBanner.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideError() {
+      el.errorBanner.classList.add('hidden');
+    }
+
+    function badgeForDept(dept) {
+      const map = {
+        CEO: 'badge-ceo',
+        Arte: 'badge-arte',
+        Coding: 'badge-coding',
+        GUI: 'badge-gui'
+      };
+      return `<span class="badge ${map[dept] || 'badge-integrante'}">Depto: ${dept}</span>`;
+    }
+
+    function badgeForRole(rol) {
+      const cls = rol === 'CEO' ? 'badge-ceo' : 'badge-integrante';
+      return `<span class="badge ${cls}">Integrante: ${rol}</span>`;
+    }
+
+    /**
+     * Determina qué formatos/rúbricas aplican al evaluar a un compañero:
+     * - Si rol === 'CEO' y departamento === 'CEO' -> ['CEO']
+     * - Si rol === 'CEO' y departamento !== 'CEO' (ej. Arte + CEO) -> ['CEO', departamento] (DOS evaluaciones)
+     * - Si rol === 'Integrante' -> [departamento]
+     */
+    function getRubricsForMember(member) {
+      if (member.rol === 'CEO') {
+        if (member.departamento && member.departamento !== 'CEO') {
+          return ['CEO', member.departamento];
+        }
+        return ['CEO'];
+      }
+      return [member.departamento];
+    }
+
+    /**
+     * Ordena a los compañeros siguiendo el flujo solicitado:
+     * CEO primero -> Arte -> Coding -> GUI -> Alfabético
+     */
+    function getSortPriority(member) {
+      if (member.rol === 'CEO') return 0;
+      const order = { Arte: 1, Coding: 2, GUI: 3 };
+      return order[member.departamento] ?? 4;
+    }
+
+    function buildEvaluationRoute(user) {
+      const teammates = STUDENTS
+        .filter((s) => s.compania === user.compania && s.nombre !== user.nombre)
+        .sort((a, b) => {
+          const pa = getSortPriority(a);
+          const pb = getSortPriority(b);
+          if (pa !== pb) return pa - pb;
+          return a.nombre.localeCompare(b.nombre, 'es');
+        });
+
+      const steps = teammates.map((peer) => ({
+        type: 'peer',
+        target: peer,
+        rubricKeys: getRubricsForMember(peer)
+      }));
+
+      // Paso final obligatorio: Autoevaluación
+      steps.push({
+        type: 'self',
+        target: user,
+        rubricKeys: ['Self']
+      });
+
+      return steps;
+    }
+
+    function scaleScore(rawTotal) {
+      if (SCORE_SCALE === '75') return rawTotal;
+      if (SCORE_SCALE === '10') return Math.round((rawTotal / 75) * 1000) / 100;
+      return Math.round((rawTotal / 75) * 10000) / 100; // Base 100 con hasta 2 decimales
+    }
+
+    function isStepComplete(stepIdx) {
+      const step = state.steps[stepIdx];
+      const stepAns = state.answers[stepIdx];
+      if (!step || !stepAns) return false;
+
+      return step.rubricKeys.every((rKey) => {
+        const entry = stepAns[rKey];
+        if (!entry || !Array.isArray(entry.scores)) return false;
+        const expected = RUBRICS[rKey].questions.length;
+        return entry.scores.length === expected && entry.scores.every((v) => v >= 1 && v <= 5);
+      });
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN DE SELECTORES
+    // =========================================================================
+    function initConnectionIndicator() {
+      if (isAppsScriptConfigured()) {
+        el.connectionDot.classList.remove('warn');
+        el.connectionText.textContent = 'Google Sheets conectado';
+        el.configBanner.classList.add('hidden');
+      } else {
+        el.connectionDot.classList.add('warn');
+        el.connectionText.textContent = 'Apps Script sin configurar';
+        el.configBanner.classList.remove('hidden');
+      }
+    }
+
+    function populateCompanies() {
+      const groups = ['2ºA', '2ºB'];
+      el.companySelect.innerHTML = '<option value="">-- Selecciona tu compañía --</option>';
+
+      groups.forEach((g) => {
+        const companies = [...new Set(STUDENTS.filter((s) => s.grupo === g).map((s) => s.compania))];
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = `Grupo ${g}`;
+        companies.forEach((comp) => {
+          const opt = document.createElement('option');
+          opt.value = comp;
+          opt.textContent = `${comp} (${g})`;
+          optgroup.appendChild(opt);
+        });
+        el.companySelect.appendChild(optgroup);
+      });
+    }
+
+    function onCompanyChange() {
+      hideError();
+      const comp = el.companySelect.value;
+      state.selectedCompany = comp;
+      state.currentUser = null;
+      el.identityPreview.classList.add('hidden');
+      el.startBtn.disabled = true;
+
+      if (!comp) {
+        el.studentSelect.innerHTML = '<option value="">-- Primero selecciona una compañía --</option>';
+        el.studentSelect.disabled = true;
+        return;
+      }
+
+      const members = STUDENTS
+        .filter((s) => s.compania === comp)
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+      el.studentSelect.innerHTML = '<option value="">-- Selecciona tu nombre completo --</option>';
+      members.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m.nombre;
+        opt.textContent = m.nombre;
+        el.studentSelect.appendChild(opt);
+      });
+      el.studentSelect.disabled = false;
+    }
+
+    function onStudentChange() {
+      hideError();
+      const name = el.studentSelect.value;
+      if (!name) {
+        state.currentUser = null;
+        el.identityPreview.classList.add('hidden');
+        el.startBtn.disabled = true;
+        return;
+      }
+
+      const user = STUDENTS.find((s) => s.compania === state.selectedCompany && s.nombre === name);
+      if (!user) return;
+
+      state.currentUser = user;
+      state.steps = buildEvaluationRoute(user);
+
+      // Mostrar datos del alumno
+      el.idName.textContent = user.nombre;
+      el.idMeta.textContent = `${user.compania} · ${user.grupo} · Matrícula: ${user.matricula || 'N/D'}`;
+
+      const isDualRole = user.rol === 'CEO' && user.departamento !== 'CEO';
+      el.idBadges.innerHTML = `
+        ${badgeForDept(user.departamento)}
+        ${badgeForRole(user.rol)}
+        ${isDualRole ? '<span class="badge badge-ceo">Doble Rol (CEO + ' + user.departamento + ')</span>' : ''}
+      `;
+
+      // Vista previa de compañeros a evaluar
+      el.routePreview.innerHTML = state.steps.map((step, idx) => {
+        if (step.type === 'self') {
+          return `
+            <div class="route-item">
+              <span><strong>${idx + 1}. ${step.target.nombre}</strong></span>
+              <span class="badge badge-self">Autoevaluación General</span>
+            </div>
+          `;
+        }
+        const rubricTags = step.rubricKeys.map((k) => badgeForDept(k)).join('');
+        const doubleNote = step.rubricKeys.length > 1
+          ? '<span class="badge badge-ceo">2 evaluaciones</span>'
+          : '';
+        return `
+          <div class="route-item">
+            <span><strong>${idx + 1}. ${step.target.nombre}</strong></span>
+            <div class="badges">${doubleNote}${rubricTags}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Verificar si ya envió previamente desde este navegador
+      const prev = localStorage.getItem(`popquiz_sent_${user.nombre}`);
+      if (prev) {
+        try {
+          const parsed = JSON.parse(prev);
+          el.prevFolio.textContent = parsed.folio || 'registrado';
+          el.alreadySubmittedWarn.classList.remove('hidden');
+        } catch (_) {
+          el.alreadySubmittedWarn.classList.add('hidden');
+        }
+      } else {
+        el.alreadySubmittedWarn.classList.add('hidden');
+      }
+
+      el.identityPreview.classList.remove('hidden');
+      el.startBtn.disabled = false;
+    }
+
+    // =========================================================================
+    // FLUJO DE EVALUACIONES
+    // =========================================================================
+    function startEvaluations() {
+      if (!state.currentUser) return;
+      hideError();
+
+      // Inicializar estructura de respuestas
+      state.answers = {};
+      state.steps.forEach((step, idx) => {
+        state.answers[idx] = {};
+        step.rubricKeys.forEach((rKey) => {
+          state.answers[idx][rKey] = {
+            scores: new Array(RUBRICS[rKey].questions.length).fill(null),
+            comment: ''
+          };
+        });
+      });
+
+      state.currentStepIdx = 0;
+      el.stepIdentity.classList.add('hidden');
+      el.stepEvaluation.classList.remove('hidden');
+      renderCurrentStep();
+    }
+
+    function renderProgress() {
+      const totalSteps = state.steps.length;
+      const completedCount = state.steps.filter((_, i) => isStepComplete(i)).length;
+      const pct = Math.round((completedCount / totalSteps) * 100);
+
+      el.progressLabel.textContent = `Evaluación ${state.currentStepIdx + 1} de ${totalSteps}`;
+      el.progressPercent.textContent = `${completedCount} de ${totalSteps} completadas (${pct}%)`;
+      el.progressFill.style.width = `${pct}%`;
+
+      el.stepPills.innerHTML = state.steps.map((step, i) => {
+        const done = isStepComplete(i);
+        const active = i === state.currentStepIdx;
+        const shortName = step.type === 'self'
+          ? 'Autoevaluación'
+          : step.target.nombre.split(' ')[0];
+        return `
+          <button type="button" class="step-pill ${active ? 'active' : ''} ${done ? 'done' : ''}" data-step="${i}">
+            ${done ? '✓' : i + 1 + '.'} ${shortName}
+          </button>
+        `;
+      }).join('');
+
+      el.stepPills.querySelectorAll('.step-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetIdx = Number(btn.dataset.step);
+          // Permitir navegar hacia atrás o a pasos ya desbloqueados
+          if (targetIdx <= state.currentStepIdx || isStepComplete(state.currentStepIdx)) {
+            state.currentStepIdx = targetIdx;
+            renderCurrentStep();
+          } else {
+            validateCurrentStep();
+          }
+        });
+      });
+    }
+
+    function renderCurrentStep() {
+      hideError();
+      const idx = state.currentStepIdx;
+      const step = state.steps[idx];
+      const stepAns = state.answers[idx];
+
+      renderProgress();
+
+      if (step.type === 'self') {
+        el.evalStepType.textContent = 'Paso Final · Autoevaluación';
+        el.evalTargetName.textContent = step.target.nombre;
+        el.evalTargetSubtitle.textContent = 'Reflexiona de manera honesta y autocrítica sobre tu propio desempeño dentro del equipo.';
+        el.evalTargetBadges.innerHTML = `<span class="badge badge-self">Autoevaluación General</span>`;
+      } else {
+        const isDual = step.rubricKeys.length > 1;
+        el.evalStepType.textContent = isDual
+          ? `Coevaluación de Compañero · 2 Formatos Requeridos (${step.rubricKeys.join(' + ')})`
+          : 'Coevaluación de Compañero';
+        el.evalTargetName.textContent = step.target.nombre;
+        el.evalTargetSubtitle.textContent = isDual
+          ? `Este compañero pertenece al departamento de ${step.target.departamento} y además tiene el rol de CEO, por lo que deberás completar ambas evaluaciones.`
+          : `Evalúa objetivamente el desempeño de tu compañero en su rol asignado.`;
+        el.evalTargetBadges.innerHTML = `
+          ${badgeForDept(step.target.departamento)}
+          ${badgeForRole(step.target.rol)}
+        `;
+      }
+
+      // Renderizar cada rúbrica del paso
+      el.rubricsContainer.innerHTML = step.rubricKeys.map((rKey, rIdx) => {
+        const rubric = RUBRICS[rKey];
+        const data = stepAns[rKey];
+        const sum = data.scores.reduce((acc, v) => acc + (v || 0), 0);
+        const answered = data.scores.filter((v) => v !== null).length;
+
+        const questionsHtml = rubric.questions.map(([label, text], qIdx) => {
+          const currentVal = data.scores[qIdx];
+          const buttonsHtml = [1, 2, 3, 4, 5].map((val) => `
+            <button
+              type="button"
+              class="rating-btn ${currentVal === val ? 'selected' : ''}"
+              data-rubric="${rKey}"
+              data-q="${qIdx}"
+              data-val="${val}"
+            >
+              ${val}
+              <span>${SCALE_LABELS[val]}</span>
+            </button>
+          `).join('');
+
+          return `
+            <div class="question-card ${currentVal ? 'answered' : ''}" id="q-${rKey}-${qIdx}">
+              <div class="question-text">
+                <strong>${qIdx + 1}. ${label}:</strong> ${text}
+              </div>
+              <div class="rating-row">${buttonsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rubric-block" data-rubric-block="${rKey}">
+            <div class="rubric-header">
+              <div class="rubric-title">
+                ${step.rubricKeys.length > 1 ? `Formato ${rIdx + 1} de ${step.rubricKeys.length}: ` : ''}${rubric.title}
+              </div>
+              <div class="rubric-score-pill" id="score-pill-${rKey}">
+                ${answered}/15 reactivos · ${sum} / 75 pts
+              </div>
+            </div>
+
+            ${questionsHtml}
+
+            <div class="field" style="margin-top: 16px;">
+              <label for="comment-${rKey}">${rubric.commentLabel} (opcional)</label>
+              <textarea
+                id="comment-${rKey}"
+                data-comment-rubric="${rKey}"
+                placeholder="Escribe tus observaciones constructivas aquí..."
+              >${data.comment || ''}</textarea>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Listeners de botones 1-5
+      el.rubricsContainer.querySelectorAll('.rating-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rKey = btn.dataset.rubric;
+          const qIdx = Number(btn.dataset.q);
+          const val = Number(btn.dataset.val);
+
+          state.answers[idx][rKey].scores[qIdx] = val;
+
+          const card = document.getElementById(`q-${rKey}-${qIdx}`);
+          card.classList.remove('missing');
+          card.classList.add('answered');
+          card.querySelectorAll('.rating-btn').forEach((b) => {
+            b.classList.toggle('selected', Number(b.dataset.val) === val);
+          });
+
+          // Actualizar puntaje de la rúbrica y barra de progreso
+          const scores = state.answers[idx][rKey].scores;
+          const sum = scores.reduce((a, b) => a + (b || 0), 0);
+          const answered = scores.filter((v) => v !== null).length;
+          document.getElementById(`score-pill-${rKey}`).textContent =
+            `${answered}/15 reactivos · ${sum} / 75 pts`;
+
+          renderProgress();
+        });
+      });
+
+      // Listeners de comentarios
+      el.rubricsContainer.querySelectorAll('textarea[data-comment-rubric]').forEach((ta) => {
+        ta.addEventListener('input', () => {
+          const rKey = ta.dataset.commentRubric;
+          state.answers[idx][rKey].comment = ta.value;
+        });
+      });
+
+      // Botones de navegación
+      el.prevBtn.textContent = idx === 0 ? '← Cambiar alumno' : '← Anterior';
+      const isLast = idx === state.steps.length - 1;
+      el.nextBtn.classList.toggle('hidden', isLast);
+      el.submitBtn.classList.toggle('hidden', !isLast);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateCurrentStep() {
+      const idx = state.currentStepIdx;
+      const step = state.steps[idx];
+      let firstMissingEl = null;
+      let missingCount = 0;
+
+      step.rubricKeys.forEach((rKey) => {
+        const scores = state.answers[idx][rKey].scores;
+        scores.forEach((val, qIdx) => {
+          const card = document.getElementById(`q-${rKey}-${qIdx}`);
+          if (val === null) {
+            missingCount++;
+            card.classList.add('missing');
+            if (!firstMissingEl) firstMissingEl = card;
+          } else {
+            card.classList.remove('missing');
+          }
+        });
+      });
+
+      if (firstMissingEl) {
+        showError(`Faltan ${missingCount} pregunta(s) por responder en esta evaluación. Por favor complétalas para continuar.`);
+        firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+
+      hideError();
+      return true;
+    }
+
+    function goPrev() {
+      hideError();
+      if (state.currentStepIdx === 0) {
+        el.stepEvaluation.classList.add('hidden');
+        el.stepIdentity.classList.remove('hidden');
+        return;
+      }
+      state.currentStepIdx--;
+      renderCurrentStep();
+    }
+
+    function goNext() {
+      if (!validateCurrentStep()) return;
+      state.currentStepIdx++;
+      renderCurrentStep();
+    }
+
+    // =========================================================================
+    // ENVÍO A GOOGLE SHEETS Y GENERACIÓN DE BAUCHER
+    // =========================================================================
+    async function submitAll() {
+      if (!validateCurrentStep()) return;
+
+      // Verificación global de que TODOS los compañeros y autoevaluación estén completos
+      for (let i = 0; i < state.steps.length; i++) {
+        if (!isStepComplete(i)) {
+          state.currentStepIdx = i;
+          renderCurrentStep();
+          validateCurrentStep();
+          return;
+        }
+      }
+
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+      el.submitBtn.disabled = true;
+      el.submitBtn.innerHTML = '<span class="spinner"></span> Enviando datos...';
+
+      const folio = `PQ-${new Date().getFullYear()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+      const peerEvaluations = [];
+      let selfEvaluation = null;
+
+      state.steps.forEach((step, idx) => {
+        if (step.type === 'peer') {
+          const rubricsData = step.rubricKeys.map((rKey) => {
+            const entry = state.answers[idx][rKey];
+            const rawTotal = entry.scores.reduce((a, b) => a + b, 0);
+            return {
+              rubricKey: rKey,
+              rubricName: RUBRICS[rKey].title,
+              rawTotal,
+              scaledScore: scaleScore(rawTotal),
+              comment: (entry.comment || '').trim()
+            };
+          });
+
+          // Si un compañero tiene doble rol (ej. CEO + Arte), su evaluación recibida
+          // es el promedio de las 2 rúbricas para ocupar 1 columna Eval del compañero
+          const avgScaled =
+            Math.round(
+              (rubricsData.reduce((acc, r) => acc + r.scaledScore, 0) / rubricsData.length) * 100
+            ) / 100;
+
+          peerEvaluations.push({
+            targetName: step.target.nombre,
+            targetDept: step.target.departamento,
+            targetRole: step.target.rol,
+            rubrics: rubricsData,
+            finalScore: avgScaled
+          });
+        } else {
+          const entry = state.answers[idx].Self;
+          const rawTotal = entry.scores.reduce((a, b) => a + b, 0);
+          selfEvaluation = {
+            rawTotal,
+            scaledScore: scaleScore(rawTotal),
+            comment: (entry.comment || '').trim()
+          };
+        }
+      });
+
+      const payload = {
+        folio,
+        timestamp: new Date().toISOString(),
+        company: state.currentUser.compania,
+        group: state.currentUser.grupo,
+        evaluatorName: state.currentUser.nombre,
+        evaluatorMatricula: state.currentUser.matricula,
+        evaluatorDept: state.currentUser.departamento,
+        evaluatorRole: state.currentUser.rol,
+        scoreScale: SCORE_SCALE,
+        peerEvaluations,
+        selfEvaluation
+      };
+
+      let sheetSynced = false;
+      let sheetStatusMsg = '';
+
+      if (isAppsScriptConfigured()) {
+        try {
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+
+          const text = await response.text();
+          let json = null;
+          try { json = JSON.parse(text); } catch (_) {}
+
+          if (!response.ok || (json && json.ok === false)) {
+            throw new Error((json && json.error) || `HTTP ${response.status}`);
+          }
+
+          sheetSynced = true;
+          sheetStatusMsg = '✅ Sincronizado correctamente con Google Sheets (Eval 1–5, Self Eval y Average actualizados).';
+        } catch (err) {
+          state.isSubmitting = false;
+          el.submitBtn.disabled = false;
+          el.submitBtn.textContent = 'Reintentar envío a Google Sheets ✓';
+          showError(`No se pudieron enviar los datos a Google Sheets: ${err.message}. Verifica tu conexión a internet o la URL del Apps Script e intenta de nuevo.`);
+          return;
+        }
+      } else {
+        sheetSynced = false;
+        sheetStatusMsg = '⚠️ Modo demostración local: el Apps Script aún no está vinculado en APPS_SCRIPT_URL, por lo que no se escribió en Google Sheets.';
+      }
+
+      // Guardar marca local de envío
+      try {
+        localStorage.setItem(
+          `popquiz_sent_${state.currentUser.nombre}`,
+          JSON.stringify({ folio, date: new Date().toISOString(), sheetSynced })
+        );
+      } catch (_) {}
+
+      state.isSubmitting = false;
+      el.submitBtn.disabled = false;
+      el.submitBtn.textContent = 'Enviar todas las evaluaciones ✓';
+
+      renderVoucher(payload, sheetSynced, sheetStatusMsg);
+    }
+
+    function renderVoucher(payload, sheetSynced, sheetStatusMsg) {
+      const u = state.currentUser;
+      const nowStr = new Date().toLocaleString('es-MX', {
+        dateStyle: 'long',
+        timeStyle: 'short'
+      });
+
+      el.voucherSubheader.textContent = `${u.compania} · Grupo ${u.grupo}`;
+      el.voucherGreeting.textContent =
+        `Hola, ${u.nombre}, tus datos se han enviado correctamente. Toma una captura de pantalla y súbela a tu Classroom.`;
+
+      el.vFolio.textContent = payload.folio;
+      el.vDate.textContent = nowStr;
+      el.vStudent.textContent = u.nombre;
+      el.vMatricula.textContent = u.matricula || 'N/D';
+      el.vCompany.textContent = `${u.compania} (${u.grupo})`;
+      el.vRole.textContent = u.rol === 'CEO' && u.departamento !== 'CEO'
+        ? `${u.departamento} / ${u.rol} (Doble Rol)`
+        : `${u.departamento} (${u.rol})`;
+
+      const rowsHtml = payload.peerEvaluations.map((ev) => `
+        <div class="voucher-row">
+          <div>
+            <strong>${ev.targetName}</strong>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">
+              ${ev.rubrics.map((r) => r.rubricKey).join(' + ')}
+            </div>
+          </div>
+          <span class="badge badge-self">✓ Evaluado</span>
+        </div>
+      `).join('');
+
+      const selfRowHtml = `
+        <div class="voucher-row">
+          <div>
+            <strong>${u.nombre}</strong>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">Autoevaluación General</div>
+          </div>
+          <span class="badge badge-self">✓ Completada</span>
+        </div>
+      `;
+
+      el.voucherSummaryList.innerHTML = rowsHtml + selfRowHtml;
+
+      el.voucherSheetStatus.className = `banner ${sheetSynced ? 'info' : 'warn'}`;
+      el.voucherSheetStatus.innerHTML = `<div>${sheetSynced ? '📊' : '⚠️'}</div><div>${sheetStatusMsg}</div>`;
+
+      el.stepEvaluation.classList.add('hidden');
+      el.stepVoucher.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetApp() {
+      hideError();
+      state.selectedCompany = '';
+      state.currentUser = null;
+      state.steps = [];
+      state.currentStepIdx = 0;
+      state.answers = {};
+
+      el.companySelect.value = '';
+      el.studentSelect.innerHTML = '<option value="">-- Primero selecciona una compañía --</option>';
+      el.studentSelect.disabled = true;
+      el.identityPreview.classList.add('hidden');
+      el.startBtn.disabled = true;
+
+      el.stepVoucher.classList.add('hidden');
+      el.stepEvaluation.classList.add('hidden');
+      el.stepIdentity.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // EVENTOS E INICIO
+    // =========================================================================
+    el.companySelect.addEventListener('change', onCompanyChange);
+    el.studentSelect.addEventListener('change', onStudentChange);
+    el.startBtn.addEventListener('click', startEvaluations);
+    el.prevBtn.addEventListener('click', goPrev);
+    el.nextBtn.addEventListener('click', goNext);
+    el.submitBtn.addEventListener('click', submitAll);
+    el.resetBtn.addEventListener('click', resetApp);
+
+    initConnectionIndicator();
+    populateCompanies();
+  </script>
+</body>
+</html>
